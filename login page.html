@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Animated Login Page</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="background"></div>
+
+    <!-- Cartoon Character -->
+    <div class="character" id="character">
+        <div class="eye left">
+            <div class="pupil"></div>
+        </div>
+        <div class="eye right">
+            <div class="pupil"></div>
+        </div>
+    </div>
+
+    <!-- Login Container -->
+    <div class="login-container">
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Login to your account</p>
+
+        <div class="input-group">
+            <input type="text" placeholder="Username">
+        </div>
+
+        <div class="input-group">
+            <input type="password" placeholder="Password">
+        </div>
+
+        <button>Login</button>
+
+        <p class="footer-text">
+            Don't have an account?
+            <a href="#">Sign Up</a>
+        </p>
+    </div>
+
+<script>
+const character = document.getElementById("character");
+
+document.addEventListener("mousemove", function(e) {
+
+    // Move character
+    character.style.left = e.pageX - 40 + "px";
+    character.style.top = e.pageY - 40 + "px";
+
+    // Eye tracking
+    const pupils = document.querySelectorAll(".pupil");
+
+    pupils.forEach(pupil => {
+        const rect = pupil.parentElement.getBoundingClientRect();
+        const eyeX = rect.left + rect.width / 2;
+        const eyeY = rect.top + rect.height / 2;
+
+        const angle = Math.atan2(e.clientY - eyeY, e.clientX - eyeX);
+        const moveX = Math.cos(angle) * 5;
+        const moveY = Math.sin(angle) * 5;
+
+        pupil.style.transform = `translate(${moveX}px, ${moveY}px)`;
+    });
+});
+</script>
+
+</body>
+</html>
